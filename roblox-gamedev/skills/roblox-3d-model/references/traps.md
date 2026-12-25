@@ -184,31 +184,6 @@ invisible in every number. Pass `--view` explicitly to settle it.
 
 ---
 
-## 14. Kaggle instead of ZeroGPU, and what it costs you
-
-30 GPU-hours per **week** against ZeroGPU's 300 seconds per **day**. Same MIT
-weights, same permission, so the venue is purely a throughput decision.
-
-What it costs is indirection: Kaggle has no "run this script on a GPU" endpoint,
-so `kaggle_run.py` uploads the concepts as a private **dataset**, uploads the
-runner as a private **script kernel** attached to it, and pulls the outputs back.
-
-Four ways it fails, all of them silent-ish:
-
-- **the accelerator is off** - the kernel runs on CPU and exits at the CUDA check
-- **internet is off** - the run dies minutes in, at the first weight download,
-  long after it looked like it was working
-- **the dataset version has not propagated** - a fresh version can take a minute
-  to become attachable, so a push-then-run immediately can start with no input
-- **the account is not phone-verified** - which is what gates GPU and internet on
-  kernels in the first place
-
-Do not pin torch in the kernel. Kaggle ships its own, and reinstalling the version
-the Space pins drags half of CUDA with it. Install only the layers on top, and
-choose the spconv wheel from the session's actual CUDA version at runtime.
-
----
-
 ## 15. The concept images are poor, and the model is not what you asked for - MEASURED
 
 **Symptom.** Sixteen animals came back soft, malformed and generic: a humanoid
@@ -228,8 +203,7 @@ the output is clean for a commercial game (unlike FLUX.1-dev, non-commercial).
 queue. First request 12s, **the very next one refused**: "No GPU was available
 after 60s". It is priority, not a hard quota, so `concept_image.py` retries with
 backoff - but a batch of sixteen anonymously is an hour of grinding with failures.
-`HF_TOKEN` (free account) fixes it, and `kaggle_run.py push --mode images` avoids
-the queue entirely by running schnell on your own Kaggle GPU.
+`HF_TOKEN` (free account) fixes it.
 
 ---
 
@@ -247,27 +221,6 @@ baked into `CREATURE_FRAMING`.
 
 Judge a concept by what it gives the normal estimator, not by whether it is a
 nice picture.
-
----
-
-## 17. A reroll silently runs the OLD prompts - MEASURED
-
-Pushing a new dataset version and queueing the kernel in the same breath lets the
-kernel attach the **previous** version. MEASURED: a reroll of two animals came
-back having regenerated all sixteen, with the previous run's manifest and the
-previous run's images, and nothing anywhere said the input was stale. The bee was
-still three bees.
-
-`kaggle_run.py push` prints a warning about this, which is not the same as
-handling it. Verify the dataset version is current before queueing, or push the
-dataset, wait, and push the kernel separately.
-
-Related and worse: `kernels_output` does **not** empty its destination, so files
-from a previous run survive and get redistributed as if fresh. On the mesh stage
-that quietly overwrites a new GLB with an old one. `fetch` now clears the landing
-directory first - by emptying its CONTENTS rather than the directory itself,
-because on Windows inside a cloud-synced folder (a sync client) the folder is often locked by the sync client
-and `rmtree` dies with WinError 32 after already deleting everything inside.
 
 ---
 
@@ -291,7 +244,9 @@ Measured pairing: torch 2.5.1 needs xformers 0.0.28.post3.
 # The Kaggle mesh run: eight attempts, in order
 
 Recorded because every one cost ~15 minutes and every one looked like a different
-problem. If you are standing this up again, read the list before you start.
+problem. Kaggle is OFF and its scripts are gone, but traps 18 to 23 apply to running
+Hi3DGen on any GPU of your own. Trap numbers 14, 17 and 22 covered only the removed
+scripts and are not reused.
 
 | # | Died at | Cause |
 |---|---|---|
@@ -341,8 +296,7 @@ fresh subprocess, each saw a consistent 1.26.4, and all four passed - while the
 main process died. A subprocess check cannot see the parent's stale imports.
 
 Fix: read torch's version through a subprocess probe, and keep the driver free of
-torch and numpy imports until every install has finished. An AST assertion now
-fails the push if any function other than `main()` imports torch, numpy or trimesh.
+torch and numpy imports until every install has finished.
 
 ## 21. cumm JIT-compiles because it thinks it is an editable install - MEASURED
 
@@ -361,16 +315,6 @@ Three theories were wrong first, each costing a run: a shadowing source `cumm`
 numpy 2.x (pinning to 1.26.4 changed nothing). **Reading the failing module's
 source settled it in one look.** Set `CUMM_DISABLE_JIT=1` at module scope, before
 anything can import cumm.
-
-## 22. Cloning into /kaggle/working makes the weights your OUTPUT
-
-The repo clone and the ~5GB of snapshotted weights land in `/kaggle/working`,
-which IS the kernel's output directory. `fetch` then tries to download all of it,
-and stalls. Clone to `/tmp` instead.
-
-Workaround until that is fixed: `kernels_output` takes a `file_pattern`, and it is
-a **regex, not a glob** - `*.glb` raises "nothing to repeat", `^[a-z]+\.glb$`
-works.
 
 ## 23. VRAM is not freed between assets - MEASURED, UNFIXED
 

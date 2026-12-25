@@ -11,9 +11,9 @@ description: Generate game-ready 3D models for Roblox from text prompts, headles
 > "internal, personal, non-commercial use", and its Acceptable Use Policy
 > (kaggle.com/aup) bans using its resources for "server farming" or "activity
 > unrelated to ML data science". Running this skill's batch stage on Kaggle got
-> the author's account banned for "resource abuse". The Kaggle scripts now stop
-> with this message instead of running. Do not route around that, and never make
-> a second Kaggle account: the Terms ban that outright.
+> the author's account banned for "resource abuse". The Kaggle scripts have been
+> removed from this plugin. Do not recreate them, and never make a second Kaggle
+> account: the Terms ban that outright.
 >
 > Until a checked replacement is wired in: hard-surface props go through Kiln
 > (`references/kiln-route.md`, runs locally, no GPU). Organic meshes come one at
@@ -149,7 +149,7 @@ if these ever get used close up.
 | longest axis | 6.01 studs | 4.0 studs |
 
 **~102 GPU-seconds per asset** is the number to budget a batch with. Sixteen
-animals is about 27 minutes of a 30-hour weekly Kaggle allowance, not a fortnight.
+animals is about 27 minutes of GPU time.
 
 A third asset (**sheep**) failed with **CUDA out of memory** in the same run: VRAM
 is not released between assets in the loop. Unfixed.
@@ -308,15 +308,12 @@ Hosted, not local: Hi3DGen needs a 16GB NVIDIA GPU, and without one (for example
 less VRAM, or no CUDA) local generation is impossible rather than merely slow. Kaggle is
 OFF (see the notice at the top), so that leaves the Space:
 
-**Kaggle: OFF. Do not use it.** See the notice at the top. `kaggle_run.py` now
-stops with that message instead of running.
-
 **A HuggingFace Space (one-offs only).** `python scripts/image_to_3d.py --image
 work/concept.png --out work/high.glb`. Free ZeroGPU is **300 GPU-seconds per
 day** against a generation of minutes, which is one or two meshes. Fine for a
 single test, useless for a set of sixteen.
 
-Expect a GLB of roughly 600k faces and tens of MB. Both paths also save the
+Expect a GLB of roughly 600k faces and tens of MB. The script also saves the
 normal-bridge image the model produced internally, which is the best diagnostic
 when a mesh comes back wrong: if the bridge is wrong, the concept was the
 problem and no reseed will fix it.
@@ -636,10 +633,9 @@ actually slow, not what feels slow.
 
 - **Hi3DGen sampler steps.** That is the quality knob, not a speed knob.
 - **Bake resolution.** Measured above: 1.3 s.
-- On a real sixteen-asset run the **Kaggle round trip dominates everything
-  local** - ~102 GPU-seconds per asset plus kernel boot and dependency install.
-  Local Blender work is minutes; the GPU stage is tens of minutes. Push all
-  sixteen in ONE kernel run and do the local stages while it is queued.
+- On a real sixteen-asset run the **GPU stage dominates everything local** -
+  ~102 GPU-seconds per asset. Local Blender work is minutes; the GPU stage is
+  tens of minutes.
 
 ### The spec generator
 

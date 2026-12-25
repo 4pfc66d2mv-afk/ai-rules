@@ -35,7 +35,7 @@ Run `roblox-skills-setup` to check local tools (Rojo, Wally, Lune, Selene, StyLu
 
 The worker agents (`roblox-asset-*`, `roblox-market-scout`) load automatically as `roblox-gamedev:<name>`.
 
-Upstream warns against the Kaggle route in `roblox-3d-model` and `roblox-ui`: Kaggle's terms ban this use. Its scripts are vendored unchanged, so don't run the `kaggle_*` files.
+Kaggle's terms ban this use, so the upstream Kaggle scripts in `roblox-3d-model` and `roblox-ui` are not included. The skills use Cloudflare and Hugging Face instead.
 
 ## Sources and licenses
 
@@ -58,4 +58,5 @@ Re-apply these after refreshing from upstream:
 - `create-roblox-game` Studio helpers no longer crash outside Windows, and `render_check.py` uses the Blender 5 EEVEE name.
 - Worker agents are told the plugin root, because a subagent reading a `SKILL.md` gets no variable substitution.
 - `roblox-trailer` records on Windows through ffmpeg `gdigrab` and finds Windows fonts, `recover_mcp.py` runs on macOS, and shell commands quote plugin paths.
+- The upstream Kaggle scripts (three in `roblox-3d-model`, one in `roblox-ui`) and the instructions for using them were removed, along with the short prompt framings only they used.
 - `manifest.json` comes from cc-blender-skill and is read by `blender-skill-harmonizer`.

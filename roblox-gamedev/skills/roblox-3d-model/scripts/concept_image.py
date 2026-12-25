@@ -96,8 +96,7 @@ CREATURE_FRAMING = (
 # as scenes and pattern sheets. Nothing errored. The log carried one warning line.
 #
 # So the clauses that decide whether the image is USABLE go in the HEAD, ahead of
-# the subject, and the whole thing is kept short enough to survive. build_prompts
-# refuses to push a prompt over the budget rather than letting it truncate.
+# the subject, and the whole thing is kept short enough to survive.
 #
 # "no drop shadow" is not cosmetic either: soft edges are forbidden because
 # semi-transparent pixels blend badly in-engine, a flood fill cannot separate a soft
@@ -113,55 +112,7 @@ ICON_TAIL = "thick dark outline, bold flat colours, no shadow, no text"
 
 ICON_FRAMING = f"{ICON_HEAD} | {ICON_TAIL}"   # kept for --preset icon on the CLI
 
-# MEASURED on a 38-icon batch: the first negative was not enough. Small repeatable
-# nouns - corn, pumpkin, cheese, chicken, rain - came back as SEAMLESS PATTERN
-# WALLPAPER, and buildings came back as landscape scenes. Pluralisation is the
-# dominant failure mode for an icon set and it needs naming several ways, because
-# the model has a different word for each kind of plural.
-ICON_NEGATIVE = ("text, watermark, multiple objects, many objects, several, group, "
-                 "collection, set of icons, sticker sheet, collage, pattern, "
-                 "repeating pattern, seamless, tiled, grid, scenery, landscape, "
-                 "sky, grass, ground, building scene, shadow, photo, realistic, "
-                 "cropped")
-
 PRESETS = {"prop": FRAMING, "creature": CREATURE_FRAMING, "icon": ICON_FRAMING}
-
-# ---------------------------------------------------------------- CLIP-SAFE FRAMINGS
-#
-# TWO framings per preset, because the two backends have different text encoders
-# and pretending otherwise silently threw away 60% of every creature prompt.
-#
-#   FLUX (Cloudflare)  T5-XXL, 512-token window. The FULL framing arrives, and
-#                      every clause earns its place - measured: the long version
-#                      produced one bee in side profile where the truncated one
-#                      produced three bees plus watermark text.
-#   SDXL  (Kaggle)     CLIP, 77 tokens, TRUNCATES SILENTLY. MEASURED: a creature
-#                      prompt runs 166-192 tokens, so roughly the last 60% was
-#                      discarded - including "single animal alone, no other
-#                      animals" and "no text, no watermark", which sit at the END.
-#                      That, not "small nouns pluralise", is why the bee generated
-#                      as THREE BEES and the chicken as a grid of seven.
-#
-# So the short variants exist for the FALLBACK path only, and they put the
-# isolation clauses FIRST, where truncation cannot reach them.
-
-CREATURE_HEAD = ("3D toy figurine of ONE single animal alone, full side profile, "
-                 "all legs visible")
-
-CREATURE_TAIL = ("matte clay, soft even studio lighting, plain light grey backdrop, "
-                 "no scenery, no text")
-
-PROP_HEAD = "3D product render of ONE single object, centered, nothing cropped"
-
-PROP_TAIL = "even studio lighting, plain flat grey background, no text"
-
-SHORT_FRAMING = {
-    "creature": (CREATURE_HEAD, CREATURE_TAIL),
-    "prop": (PROP_HEAD, PROP_TAIL),
-    "icon": (ICON_HEAD, ICON_TAIL),
-}
-
-NEGATIVES = {"icon": ICON_NEGATIVE}
 
 HF_ROUTER = "https://router.huggingface.co/hf-inference/models/{model}"
 HF_LEGACY = "https://api-inference.huggingface.co/models/{model}"

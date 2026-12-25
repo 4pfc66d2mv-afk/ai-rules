@@ -5,7 +5,8 @@
     python gen_concepts_cf.py --manifest ... --outdir ... --only bee,cow --variants 4
     python gen_concepts_cf.py --outdir work/farm --pick bee=3,cow=1
 
-THIS IS NOW THE PRIMARY CONCEPT ROUTE. Kaggle/SDXL is the fallback.
+THIS IS NOW THE PRIMARY CONCEPT ROUTE. It replaced SDXL on Kaggle, which is OFF:
+Kaggle's terms ban this use.
 
 WHY THE SWITCH, in numbers rather than taste:
 
@@ -17,10 +18,8 @@ WHY THE SWITCH, in numbers rather than taste:
     text, full gave one bee in side profile. It had been blamed on "small nouns
     pluralise"; the instruction simply never arrived.
 
-  - IT DOES NOT SPEND THE SCARCE RESOURCE. Kaggle is 30 GPU-hours/week and is the
-    only place Hi3DGen can run. Generating 16 concepts there costs ~21 min of GPU
-    against ~37 min for the meshes themselves - over half again, spent to conserve
-    a Cloudflare pool that resets free every night and that 16 images use 23% of.
+  - IT DOES NOT SPEND THE SCARCE RESOURCE. GPU time is what the mesh stage needs.
+    16 images use 23% of a Cloudflare pool that resets free every night.
 
   - REROLLS BECOME FREE. 1.2s versus 59s. MEASURED: four cow variants in 4.9s.
     That is the real change - the 2D gate stops being "accept or spend ten more
@@ -35,8 +34,7 @@ estimator wants. A prettier concept can make a worse mesh.
 
 FALLING BACK. Cloudflare can refuse a perfectly innocent prompt - its safety
 filter flagged "one metal grain silo tower" as NSFW. Anything that fails here is
-listed at the end with the exact kaggle_run.py command to generate just those,
-so the fallback is one paste rather than a rethink.
+listed at the end: reword the prompt first, then try concept_image.py.
 """
 
 from __future__ import annotations
@@ -156,7 +154,7 @@ def cmd_generate(args) -> int:
     for a in assets:
         preset = a.get("preset", default_preset)
         # FULL framing, deliberately. T5 has room for it and every clause earned
-        # its place; the SHORT variants are only for the CLIP fallback.
+        # its place.
         prompt = f'{a["prompt"]}{", " + style if style else ""}, {ci.PRESETS[preset]}'
         vdir = outdir / a["name"] / "_variants"
         vdir.mkdir(parents=True, exist_ok=True)
