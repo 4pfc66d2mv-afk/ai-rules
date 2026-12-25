@@ -98,40 +98,32 @@ have seen working in game, the check is wrong until proven otherwise.
 Then prove the gate fails. Rename one binding, watch it go red, put it back. A
 check that cannot fail is not a check.
 
-## Read this first: seven things that will bite
+## Read this first: six things that will bite
 
 **1. CLIP takes 77 tokens and truncates the rest SILENTLY.** The first icon batch
 sent 161. Every isolation clause - "single object", "plain grey background", "no
 text" - was cut before the model saw it, and four prompts came back as scenes and
-pattern wallpaper. One warning line in a log was the only sign. `kaggle_run.py` (in `roblox-3d-model`)
-now refuses to push an over-budget prompt, and the framing that decides usability
-goes in the prompt HEAD, ahead of the subject.
+pattern wallpaper. One warning line in a log was the only sign. The framing that decides
+usability goes in the prompt HEAD, ahead of the subject.
 
-**2. The Kaggle client RETURNS errors, it does not raise them.**
-`dataset_create_new` on an existing dataset returns `status="error"` and the old
-code caught only exceptions, so the fallback to `dataset_create_version` never
-ran and the dataset sat on version 1 forever. Every reroll silently regenerated
-the FIRST batch's prompts, on time, looking plausible. Prompts now carry a
-`batch_id`, the kernel echoes it, and `fetch` refuses a mismatch.
-
-**3. `ClipsDescendants` does not clip ROTATED descendants.** The angled chevron
+**2. `ClipsDescendants` does not clip ROTATED descendants.** The angled chevron
 header in every second Roblox UI reference is this trap. It lints clean, exits 0,
 and throws diagonal bands across the viewport. Use a `UIGradient` hard
 transparency step instead. Construction: draw the
 angle as a gradient on the unrotated element, never as a rotated child inside a
 clipping parent.
 
-**4. Do not chroma key a generated icon.** Keyers compare Cb/Cr and magenta
+**3. Do not chroma key a generated icon.** Keyers compare Cb/Cr and magenta
 shares the Cr axis with red, so a magenta key eats the reds and pinks that fill
 an icon set. Generate on flat grey and flood fill from the border instead: this
 style has a thick opaque outline, so the fill stops dead at the artwork.
 `icon_cutout.py` does it.
 
-**5. A dark stroke of 4 is a HEADING value.** Applied to 24px brown body text on
+**4. A dark stroke of 4 is a HEADING value.** Applied to 24px brown body text on
 a cream panel it reads as mud. `textStroke` is explicit per label, and 0 is the
 right answer for small dark text.
 
-**6. THE PNG AND THE .model.json CAN AGREE ON EVERY VALUE AND STILL DISAGREE ON
+**5. THE PNG AND THE .model.json CAN AGREE ON EVERY VALUE AND STILL DISAGREE ON
 ARRANGEMENT.** This is the one real limit of the "same tree" guarantee, and every
 instance of it was found by a Studio render, never by the preview:
 
@@ -155,7 +147,7 @@ instance of it was found by a Studio render, never by the preview:
 
 **Render one page in Studio before trusting a set of them.**
 
-**7. Never replace a directory inside a cloud-synced folder.**
+**6. Never replace a directory inside a cloud-synced folder.**
 `mv` plus `cp -r` made the sync client write conflict copies named
 `<file>-<machine name>.png` holding the NEW images while the OLD files kept the
 canonical names. 37 icons updated, 4
