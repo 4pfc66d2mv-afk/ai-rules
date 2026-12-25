@@ -33,7 +33,7 @@ Meta-plugin with no bundled skills. Depends on `core-plugin`, `frontend-plugin`,
 
 Grilling, specs, tickets, TDD, debugging, code review, and domain modelling all come from the `mattpocock-skills` dependency — not duplicated in this repo. PDF and skill authoring come from `document-skills` and `skill-creator`.
 
-#### Dependencies (14)
+#### Dependencies (12)
 
 | Plugin               | Purpose                                                       |
 | -------------------- | ------------------------------------------------------------- |
