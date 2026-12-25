@@ -28,7 +28,7 @@ One-install bundle for the full `ai-rules` stack. Installing `fullstack-plugin@a
 /plugin marketplace add mattpocock/skills
 /plugin marketplace add warpdotdev/claude-code-warp
 
-/plugin marketplace add bernatmv/ai-rules
+/plugin marketplace add 4pfc66d2mv-afk/ai-rules
 /plugin install fullstack-plugin@ai-rules
 /reload-plugins
 /mcp
