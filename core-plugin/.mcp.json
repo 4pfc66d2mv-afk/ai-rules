@@ -2,8 +2,8 @@
   "mcpServers": {
     "convex": {
       "type": "stdio",
-      "command": "npx",
-      "args": ["convex", "mcp", "start"]
+      "command": "pnpm",
+      "args": ["dlx", "convex", "mcp", "start"]
     }
   }
 }

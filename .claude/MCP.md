@@ -39,7 +39,7 @@ External integrations are split across marketplace plugins. Install `fullstack-p
 
 | Server   | Transport | Notes                  |
 | -------- | --------- | ---------------------- |
-| `convex` | stdio     | `npx convex mcp start` |
+| `convex` | stdio     | `pnpm dlx convex mcp start` |
 
 3. **Google Workspace** — via `jean-claude` dependency (OAuth, not MCP). See [PLUGIN.md](./PLUGIN.md#google-workspace-gmail-drive-calendar).
 
@@ -93,7 +93,7 @@ On Windows the binary is `%LOCALAPPDATA%\Roblox\mcp.bat`.
 Bundled in `core-plugin/.mcp.json`. Manual add:
 
 ```sh
-claude mcp add-json convex '{"type":"stdio","command":"npx","args":["convex","mcp","start"]}'
+claude mcp add-json convex '{"type":"stdio","command":"pnpm","args":["dlx","convex","mcp","start"]}'
 claude mcp get convex
 ```
 
@@ -144,7 +144,7 @@ claude mcp add --transport http notion https://mcp.notion.com/mcp
 claude mcp add --transport http stripe https://mcp.stripe.com/
 claude mcp add --scope project --transport http supabase "https://mcp.supabase.com/mcp"
 claude mcp add --transport http vercel https://mcp.vercel.com
-claude mcp add playwright npx @playwright/mcp@latest
+claude mcp add playwright pnpm dlx @playwright/mcp@latest
 ```
 
 ## Add a local-scoped server (default)

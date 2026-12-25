@@ -350,7 +350,7 @@ NODE
 Then install/update dependencies and verify:
 
 ```bash
-bun install      # or pnpm install / yarn / npm install
+bun install      # or pnpm install / yarn
 set -o pipefail
 bun run build 2>&1 | tee "$BACKUP_DIR/build.log"    # or the detected package-manager equivalent
 ```
@@ -374,7 +374,7 @@ Ask the user these. Do not proceed until you have answers:
    - If **yes**: ask "Where are your app screenshots? (PNG files of actual device captures)" and proceed.
    - If **no** and the app is **iOS + Swift**: offer the companion capture skill — "Want to capture them automatically with the `ios-marketing-capture` skill (https://github.com/ParthJadhav/ios-marketing-capture)?" If they say yes, install it with:
      ```bash
-     npx skills add ParthJadhav/ios-marketing-capture
+     pnpm dlx skills add ParthJadhav/ios-marketing-capture
      ```
      Then have them run that skill first to generate the screenshots before continuing here.
    - If **no** and the app is **not iOS + Swift** (e.g. Android, React Native, Flutter, web): the capture skill won't work — the user needs to capture screenshots manually (simulator/device screenshots) before continuing.
@@ -402,10 +402,10 @@ Ask the user these. Do not proceed until you have answers:
 
 ### Detect Package Manager
 
-Priority: **bun > pnpm > yarn > npm**.
+Priority: **bun > pnpm > yarn**. If none is installed, ask the user to install pnpm.
 
 ```bash
-which bun && echo bun || which pnpm && echo pnpm || which yarn && echo yarn || echo npm
+which bun && echo bun || which pnpm && echo pnpm || which yarn && echo yarn
 ```
 
 ### Copy the Template
@@ -422,7 +422,7 @@ If the target directory already has a `package.json`, ask the user before overwr
 ### Install Dependencies
 
 ```bash
-bun install      # or pnpm install / yarn / npm install
+bun install      # or pnpm install / yarn
 ```
 
 ### Drop the User's Assets
@@ -865,7 +865,7 @@ project/
 
 ## Hand-off Behavior
 
-When you finish scaffolding, **start the dev server** (`bun dev` / `pnpm dev` / `yarn dev` / `npm run dev`) and then tell the user the following, in this order:
+When you finish scaffolding, **start the dev server** (`bun dev` / `pnpm dev` / `yarn dev`) and then tell the user the following, in this order:
 
 1. **The server is running at `http://localhost:3000`** (or whichever port Next picked — read it from the dev server output and quote the actual URL). Tell them to open it in the browser.
 2. **How to run it next time** — give them the exact two-command recipe for their package manager:
@@ -873,7 +873,7 @@ When you finish scaffolding, **start the dev server** (`bun dev` / `pnpm dev` / 
    bun install   # only needed the first time, or after pulling new deps
    bun dev       # → http://localhost:3000
    ```
-   Substitute `pnpm` / `yarn` / `npm run` as appropriate for what was detected in Step 2.
+   Substitute `pnpm` / `yarn` as appropriate for what was detected in Step 2.
 3. Which platforms have starter decks seeded (iOS, Mac, Android, or a mix).
 4. Any user-supplied screenshots that didn't match the expected filenames (so they can rename or use the in-editor drop target).
 5. Point them at the **Export bundle** button once they're happy with the layouts.

@@ -7,7 +7,7 @@ A pre-built Next.js + ShadCN editor for generating App Store and Google Play scr
 Requires Node.js 20.9 or newer.
 
 ```bash
-bun install   # or pnpm / yarn / npm
+bun install   # or pnpm / yarn
 bun dev       # http://localhost:3000
 ```
 

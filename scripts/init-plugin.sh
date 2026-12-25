@@ -183,7 +183,7 @@ echo "Validating skills folders..."
 # If you have skills-ref installed:
 #   skills-ref validate ./skills
 # Or if you use the `skills` CLI:
-#   npx skills validate ./skills
+#   pnpm dlx skills validate ./skills
 echo "Done (configure a validator in this script as desired)."
 EOF
   chmod +x tests/validate-skills.sh
