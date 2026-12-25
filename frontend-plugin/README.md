@@ -46,7 +46,7 @@ Authenticate MCP servers after install with `/mcp`.
 /plugin marketplace add coreyhaines31/marketingskills
 /plugin marketplace add vercel-labs/agent-browser
 /plugin marketplace add heygen-com/hyperframes
-/plugin marketplace add bernatmv/ai-rules
+/plugin marketplace add 4pfc66d2mv-afk/ai-rules
 /plugin install frontend-plugin@ai-rules
 /reload-plugins
 /mcp

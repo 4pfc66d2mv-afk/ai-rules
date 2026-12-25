@@ -207,7 +207,7 @@ Run once from any directory:
 ```
 
 ```sh
-/plugin marketplace add bernatmv/ai-rules
+/plugin marketplace add 4pfc66d2mv-afk/ai-rules
 ```
 
 ```sh
@@ -235,7 +235,7 @@ claude plugin marketplace add vercel-labs/agent-browser
 claude plugin marketplace add heygen-com/hyperframes
 claude plugin marketplace add mattpocock/skills
 claude plugin marketplace add warpdotdev/claude-code-warp
-claude plugin marketplace add bernatmv/ai-rules
+claude plugin marketplace add 4pfc66d2mv-afk/ai-rules
 claude plugin install fullstack-plugin@ai-rules
 ```
 
@@ -262,7 +262,7 @@ Use this when plugins should be tied to **this repository** — for team default
 If you clone this repo and trust the project folder, [`.claude/settings.json`](.claude/settings.json) registers third-party marketplaces via `extraKnownMarketplaces` — skip the third-party marketplace steps from the global install section above.
 
 ```sh
-/plugin marketplace add bernatmv/ai-rules
+/plugin marketplace add 4pfc66d2mv-afk/ai-rules
 ```
 
 ```sh

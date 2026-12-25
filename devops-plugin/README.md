@@ -16,7 +16,7 @@ Authenticate MCP servers after install with `/mcp`.
 ## Install
 
 ```sh
-/plugin marketplace add bernatmv/ai-rules
+/plugin marketplace add 4pfc66d2mv-afk/ai-rules
 /plugin install devops-plugin@ai-rules
 /reload-plugins
 /mcp

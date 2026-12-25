@@ -8,7 +8,7 @@ These skills install automatically via `ai-rules` plugin dependencies — no man
 /plugin marketplace add coreyhaines31/marketingskills   # marketing-plugin (marketing skills)
 /plugin marketplace add vercel-labs/agent-browser       # frontend-plugin (browser automation CLI)
 /plugin marketplace add heygen-com/hyperframes            # frontend-plugin (HyperFrames video + animation skills)
-/plugin marketplace add bernatmv/ai-rules
+/plugin marketplace add 4pfc66d2mv-afk/ai-rules
 /plugin install fullstack-plugin@ai-rules    # or core-plugin / frontend-plugin individually
 /reload-plugins
 ```

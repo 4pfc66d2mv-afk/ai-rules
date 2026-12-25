@@ -36,7 +36,7 @@ Complements `frontend-plugin` video tooling (`hyperframes`, `remotion-plugin`).
 ## Install
 
 ```sh
-/plugin marketplace add bernatmv/ai-rules
+/plugin marketplace add 4pfc66d2mv-afk/ai-rules
 /plugin install ai-video@ai-rules
 /reload-plugins
 ```

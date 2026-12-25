@@ -30,7 +30,7 @@ as a project. For a global install outside this repo, add those marketplaces onc
 Then install the plugins you need:
 
 ```sh
-/plugin marketplace add bernatmv/ai-rules
+/plugin marketplace add 4pfc66d2mv-afk/ai-rules
 /plugin install fullstack-plugin@ai-rules          # recommended — core + frontend + devops
 /reload-plugins
 /mcp
@@ -90,7 +90,7 @@ Everyday engineering workflows, PR tooling, documents, and third-party productiv
 | `jean-claude`       | `jean-claude`                  | `/plugin marketplace add max-sixty/jean-claude`                          |
 | `mattpocock-skills` | `mattpocock`                   | `/plugin marketplace add mattpocock/skills`                              |
 | `warp`              | `claude-code-warp`             | `/plugin marketplace add warpdotdev/claude-code-warp`                    |
-| `excalidraw-plugin` | `ai-rules`                     | `/plugin marketplace add bernatmv/ai-rules` (bundled with `core-plugin`) |
+| `excalidraw-plugin` | `ai-rules`                     | `/plugin marketplace add 4pfc66d2mv-afk/ai-rules` (bundled with `core-plugin`) |
 
 `skill-creator` is installed via `skill-creator@claude-plugins-official`; upstream source is [anthropics/skills](https://github.com/anthropics/skills).
 
