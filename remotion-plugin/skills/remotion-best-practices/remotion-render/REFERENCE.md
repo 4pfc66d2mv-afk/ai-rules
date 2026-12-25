@@ -15,7 +15,7 @@ unless the user explicitly requests a different browser.
 Render a video using:
 
 ```
-npx remotion render
+pnpm exec remotion render
 ```
 
 Full list of options: https://www.remotion.dev/docs/cli/render.md
@@ -23,7 +23,7 @@ Full list of options: https://www.remotion.dev/docs/cli/render.md
 Render a still using:
 
 ```
-npx remotion still
+pnpm exec remotion still
 ```
 
 Full list of options: https://www.remotion.dev/docs/cli/still.md
@@ -31,7 +31,7 @@ Full list of options: https://www.remotion.dev/docs/cli/still.md
 To render several frames as images in one call, use `render --frames`:
 
 ```
-npx remotion render [composition-id] out/frames --frames=0,30,90 --image-format=png
+pnpm exec remotion render [composition-id] out/frames --frames=0,30,90 --image-format=png
 ```
 
 See https://www.remotion.dev/docs/cli/render.md#--frames for more options.

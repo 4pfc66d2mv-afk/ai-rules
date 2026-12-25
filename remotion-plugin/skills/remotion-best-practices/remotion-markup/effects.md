@@ -19,7 +19,7 @@ For exposure, white balance, Levels, Curves, and LUTs, read
 Install the package that provides the chosen effect:
 
 ```bash
-npx remotion add @remotion/effects
+pnpm exec remotion add @remotion/effects
 ```
 
 Effects are functions passed to the `effects` prop of supported components.

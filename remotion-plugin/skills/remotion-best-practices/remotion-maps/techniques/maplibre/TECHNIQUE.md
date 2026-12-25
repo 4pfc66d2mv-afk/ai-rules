@@ -37,10 +37,6 @@ const newYork: [number, number] = [-74.006, 40.7128];
 Install MapLibre and Turf with the project's package manager.
 
 ```bash
-npm i maplibre-gl @turf/turf
-```
-
-```bash
 bun i maplibre-gl @turf/turf
 ```
 
@@ -481,4 +477,4 @@ For WebGL map renders, prefer single concurrency and ANGLE:
 bunx remotion render [composition-id] out/video.mp4 --gl=angle --concurrency=1
 ```
 
-Use the equivalent package runner for the project. In npm projects, use `npx`; in Bun projects, use `bunx`.
+Use the equivalent package runner for the project. In pnpm projects, use `pnpm exec`; in Bun projects, use `bunx`.

@@ -102,7 +102,7 @@ Correctness review is Claude Code's built-in `/code-review`. The `superpowers`, 
 
 | Server   | Notes                                       |
 | -------- | ------------------------------------------- |
-| `convex` | Convex backend MCP (`npx convex mcp start`) |
+| `convex` | Convex backend MCP (`pnpm dlx convex mcp start`) |
 
 ### Bundled skills (not available as plugin dependencies)
 
@@ -174,7 +174,7 @@ AI video creation — storyboarding, prompting, hooks, image prompting, and char
 | `visual-image` | [smixs/visual-skills](https://github.com/smixs/visual-skills) (MIT) — vendored from upstream `image` under a clearer name |
 | `character-design-sheet` | [inference-sh/skills](https://github.com/inference-sh/skills) (MIT) |
 
-`character-design-sheet` declares `allowed-tools: Bash(belt *)`; its runnable examples need the inference.sh `belt` CLI (`npx skills add belt-sh/cli`), but it works as a reference guide without it. Use `/ai-video:<skill>`. Complements `frontend-plugin` video tooling. Standalone — not bundled into `fullstack-plugin`.
+`character-design-sheet` declares `allowed-tools: Bash(belt *)`; its runnable examples need the inference.sh `belt` CLI (`pnpm dlx skills add belt-sh/cli`), but it works as a reference guide without it. Use `/ai-video:<skill>`. Complements `frontend-plugin` video tooling. Standalone — not bundled into `fullstack-plugin`.
 
 ## roblox-gamedev
 

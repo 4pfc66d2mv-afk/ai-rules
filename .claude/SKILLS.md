@@ -1,6 +1,6 @@
 # Skills from `.claude/SKILLS.md`
 
-These skills install automatically via `ai-rules` plugin dependencies — no manual `npx skills add` required.
+These skills install automatically via `ai-rules` plugin dependencies — no manual `pnpm dlx skills add` required.
 
 ## Install
 
@@ -83,23 +83,23 @@ These skills install automatically via `ai-rules` plugin dependencies — no man
 ## Manual install (without ai-rules plugins)
 
 ```sh
-npx skills add vercel-labs/agent-browser
-npx skills add remotion/agent-skills
-npx skills add https://github.com/heygen-com/hyperframes
-npx skills add https://github.com/coleam00/excalidraw-diagram-skill --skill excalidraw-diagram
-npx skills add https://github.com/anthropics/skills --skill skill-creator
-npx skills add https://github.com/shadcn/ui --skill shadcn
-npx skills add vercel-labs/agent-skills
-npx skills add https://github.com/vercel-labs/next-skills --skill next-best-practices
-npx skills add ParthJadhav/app-store-screenshots
-npx skills add https://github.com/coreyhaines31/marketingskills --skill seo-audit
-npx skills add https://github.com/coreyhaines31/marketingskills --skill copywriting
-npx skills add https://github.com/aicontentskills/ai-video-storyboard-skill
-npx skills add https://github.com/aicontentskills/ai-video-prompt-enhancer
-npx skills add https://github.com/aicontentskills/tiktok-reel-hook-generator
-npx skills add https://github.com/Square-Zero-Labs/video-prompting-skill --skill video-prompting
-npx skills add https://github.com/smixs/visual-skills --skill image
-npx skills add inferen-sh/skills --skill character-design-sheet --agent claude-code
+pnpm dlx skills add vercel-labs/agent-browser
+pnpm dlx skills add remotion/agent-skills
+pnpm dlx skills add https://github.com/heygen-com/hyperframes
+pnpm dlx skills add https://github.com/coleam00/excalidraw-diagram-skill --skill excalidraw-diagram
+pnpm dlx skills add https://github.com/anthropics/skills --skill skill-creator
+pnpm dlx skills add https://github.com/shadcn/ui --skill shadcn
+pnpm dlx skills add vercel-labs/agent-skills
+pnpm dlx skills add https://github.com/vercel-labs/next-skills --skill next-best-practices
+pnpm dlx skills add ParthJadhav/app-store-screenshots
+pnpm dlx skills add https://github.com/coreyhaines31/marketingskills --skill seo-audit
+pnpm dlx skills add https://github.com/coreyhaines31/marketingskills --skill copywriting
+pnpm dlx skills add https://github.com/aicontentskills/ai-video-storyboard-skill
+pnpm dlx skills add https://github.com/aicontentskills/ai-video-prompt-enhancer
+pnpm dlx skills add https://github.com/aicontentskills/tiktok-reel-hook-generator
+pnpm dlx skills add https://github.com/Square-Zero-Labs/video-prompting-skill --skill video-prompting
+pnpm dlx skills add https://github.com/smixs/visual-skills --skill image
+pnpm dlx skills add inferen-sh/skills --skill character-design-sheet --agent claude-code
 ```
 
 Skills are loaded from `~/.claude/skills/` when installed manually.

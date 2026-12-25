@@ -4,7 +4,7 @@ description: "Character consistency across AI-generated images with reference sh
 allowed-tools: Bash(belt *)
 ---
 
-> **Install the belt CLI skill:** `npx skills add belt-sh/cli`
+> **Install the belt CLI skill:** `pnpm dlx skills add belt-sh/cli`
 
 # Character Design Sheet
 
@@ -272,9 +272,9 @@ Recommended scale: 0.8
 ## Related Skills
 
 ```bash
-npx skills add inference-sh/skills@ai-image-generation
-npx skills add inference-sh/skills@flux-image
-npx skills add inference-sh/skills@prompt-engineering
+pnpm dlx skills add inference-sh/skills@ai-image-generation
+pnpm dlx skills add inference-sh/skills@flux-image
+pnpm dlx skills add inference-sh/skills@prompt-engineering
 ```
 
 Browse all apps: `belt app list`

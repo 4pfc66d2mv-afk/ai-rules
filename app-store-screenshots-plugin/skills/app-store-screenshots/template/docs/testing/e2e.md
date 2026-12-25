@@ -20,7 +20,7 @@ SCREENSHOTS_E2E_PRODUCTION=1 bun run test:e2e
 For one direct regression:
 
 ```bash
-E2E_TELEMETRY_DISABLED=1 npx e2e run tests/editor.e2e.ts --grep 'watchos opens'
+E2E_TELEMETRY_DISABLED=1 bunx e2e run tests/editor.e2e.ts --grep 'watchos opens'
 ```
 
 For the existing harnesses against a server you have already started in a **disposable** project:
